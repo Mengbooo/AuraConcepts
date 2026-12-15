@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Concept } from '../data/concepts'
 
 interface Props {
@@ -53,6 +53,7 @@ export default function ConceptIndex({ concepts, onOpen }: Props) {
                 key={concept.id}
                 className="index-entry"
                 data-expanded={expanded}
+                style={{ '--concept-color': concept.color } as CSSProperties}
                 onMouseEnter={() => {
                   if (window.matchMedia(desktopHoverQuery).matches) setActiveIndex(index)
                 }}
